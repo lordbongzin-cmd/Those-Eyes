@@ -1,10 +1,12 @@
-/* ==========================================
-   THOSE EYES
-   VERSION 0.1
-   STYLE SHEET
-========================================== */
+/*==================================================
+    THOSE EYES
+    Main Stylesheet
+    Version 1.0
+==================================================*/
 
-/* ---------- RESET ---------- */
+/*==============================
+    RESET
+==============================*/
 
 *{
     margin:0;
@@ -12,59 +14,65 @@
     box-sizing:border-box;
 }
 
-html,
+html{
+    scroll-behavior:smooth;
+}
+
 body{
 
     width:100%;
-    height:100%;
+    min-height:100vh;
 
     overflow:hidden;
 
     font-family:"Poppins",sans-serif;
 
-    background:#050816;
+    background:#040714;
 
-    color:white;
+    color:#ffffff;
+
 }
 
-/* ---------- BODY ---------- */
-
-body{
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    position:relative;
-}
-
-/* ---------- STAR BACKGROUND ---------- */
+/*==============================
+    STAR BACKGROUND
+==============================*/
 
 #stars{
 
     position:fixed;
 
-    width:100%;
-    height:100%;
-
-    left:0;
-    top:0;
+    inset:0;
 
     overflow:hidden;
 
-    z-index:-10;
+    z-index:-5;
 
     background:
-    radial-gradient(circle at top,#18213d 0%,#050816 60%,#02030a 100%);
+        radial-gradient(circle at top,#162448 0%,#081122 45%,#02040c 100%);
+
 }
 
-/* ---------- INTRO ---------- */
+.star{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    background:white;
+
+    animation:twinkle linear infinite;
+
+}
+
+/*==============================
+    INTRO
+==============================*/
 
 #intro{
 
     position:absolute;
+
+    inset:0;
 
     display:flex;
 
@@ -72,17 +80,21 @@ body{
 
     align-items:center;
 
-    flex-direction:column;
-
-    width:100%;
-    height:100%;
-
     text-align:center;
 
+    padding:40px;
+
     transition:1s;
+
 }
 
-#intro h1{
+.intro-content{
+
+    animation:fadeIn 2s;
+
+}
+
+.intro-content h1{
 
     font-family:"Cormorant Garamond",serif;
 
@@ -92,57 +104,97 @@ body{
 
     letter-spacing:2px;
 
-    color:#ffffff;
+    margin-bottom:20px;
 
-    text-shadow:
-    0 0 15px rgba(255,255,255,.35);
+    text-shadow:0 0 25px rgba(255,255,255,.30);
+
 }
 
-#intro p{
-
-    margin-top:20px;
+.intro-content p{
 
     font-size:1.3rem;
 
-    color:#d6d6d6;
+    color:#d4d8e4;
 
     letter-spacing:1px;
+
 }
 
-/* ---------- GIFT SCENE ---------- */
+/*==============================
+    HIDDEN
+==============================*/
+
+.hidden{
+
+    display:none;
+
+}
+
+/*==============================
+    GIFT SECTION
+==============================*/
 
 #giftScene{
 
     position:absolute;
 
-    width:100%;
-    height:100%;
+    inset:0;
 
     display:flex;
+
+    flex-direction:column;
 
     justify-content:center;
 
     align-items:center;
 
-    flex-direction:column;
-
-    opacity:0;
-
-    pointer-events:none;
 }
 
-/* ---------- GIFT BOX ---------- */
+#giftGlow{
+
+    position:absolute;
+
+    width:280px;
+
+    height:280px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+        rgba(255,208,120,.40),
+        transparent 70%);
+
+    filter:blur(45px);
+
+    animation:pulse 3s infinite;
+
+}
 
 #giftBox{
 
     position:relative;
 
-    width:190px;
+    width:220px;
 
-    height:190px;
+    height:220px;
+
+    cursor:pointer;
+
+    transition:.5s;
+
 }
 
-/* Main Box */
+#giftBox:hover{
+
+    transform:
+
+        scale(1.05)
+
+        rotate(-2deg);
+
+}
 
 .box{
 
@@ -150,191 +202,396 @@ body{
 
     bottom:0;
 
-    width:190px;
+    width:220px;
 
-    height:120px;
+    height:140px;
 
     border-radius:12px;
 
     background:
-    linear-gradient(
-    145deg,
-    #111,
-    #000);
+
+        linear-gradient(
+        145deg,
+        #171717,
+        #070707);
 
     box-shadow:
-    0 25px 60px rgba(0,0,0,.6);
-}
 
-/* Lid */
+        0 25px 60px rgba(0,0,0,.60);
+
+}
 
 .lid{
 
     position:absolute;
 
-    top:25px;
+    top:35px;
 
-    width:190px;
+    width:220px;
 
-    height:55px;
+    height:60px;
 
-    border-radius:10px;
+    border-radius:12px;
 
     background:
-    linear-gradient(
-    145deg,
-    #1b1b1b,
-    #050505);
+
+        linear-gradient(
+        145deg,
+        #222,
+        #090909);
 
     z-index:5;
+
 }
 
-/* Vertical Ribbon */
-
-.ribbonVertical{
+.ribbon{
 
     position:absolute;
 
-    left:50%;
+    background:#d5a25b;
 
-    transform:translateX(-50%);
+    z-index:8;
+
+}
+
+.vertical{
 
     width:22px;
 
-    height:180px;
-
-    background:#c89b68;
-
-    z-index:6;
-}
-
-/* Horizontal Ribbon */
-
-.ribbonHorizontal{
-
-    position:absolute;
-
-    top:40px;
-
-    width:190px;
-
-    height:18px;
-
-    background:#c89b68;
-
-    z-index:7;
-}
-
-/* Glow */
-
-.glow{
-
-    position:absolute;
-
-    width:250px;
-
-    height:250px;
+    height:210px;
 
     left:50%;
 
-    bottom:-70px;
-
     transform:translateX(-50%);
 
-    border-radius:50%;
-
-    background:
-
-    radial-gradient(
-    rgba(255,194,91,.5),
-    transparent 70%);
-
-    filter:blur(40px);
-
-    animation:pulse 3s infinite;
 }
 
-/* ---------- BUTTON ---------- */
+.horizontal{
 
-#openGift{
+    width:220px;
 
-    margin-top:80px;
+    height:18px;
 
-    padding:16px 45px;
-
-    border:none;
-
-    border-radius:50px;
-
-    background:rgba(255,255,255,.08);
-
-    color:white;
-
-    backdrop-filter:blur(8px);
-
-    font-size:18px;
-
-    cursor:pointer;
-
-    transition:.35s;
-
-    border:1px solid rgba(255,255,255,.15);
-}
-
-#openGift:hover{
-
-    transform:translateY(-5px);
-
-    background:rgba(255,255,255,.15);
-
-    box-shadow:
-    0 0 30px rgba(255,255,255,.2);
-}
-
-/* ---------- ANIMATIONS ---------- */
-
-@keyframes pulse{
-
-    0%{
-
-        transform:translateX(-50%) scale(.9);
-    }
-
-    50%{
-
-        transform:translateX(-50%) scale(1.1);
-    }
-
-    100%{
-
-        transform:translateX(-50%) scale(.9);
-    }
+    top:52px;
 
 }
 
-/*==========================================
-STARS
-==========================================*/
+/*==================================================
+    LETTER SECTION
+==================================================*/
 
-.star{
+#letterSection{
 
     position:absolute;
 
-    background:white;
+    inset:0;
 
-    border-radius:50%;
+    display:none;
 
-    opacity:.8;
+    justify-content:center;
 
-    animation:
-    twinkle infinite ease-in-out;
+    align-items:center;
+
+    padding:30px;
+
+}
+
+.letter{
+
+    width:min(90%,750px);
+
+    max-height:85vh;
+
+    overflow-y:auto;
+
+    padding:50px;
+
+    border-radius:22px;
+
+    background:rgba(10,15,35,.82);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.45);
+
+}
+
+.letter h1{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:3rem;
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+    color:#ffd9a0;
+
+}
+
+.letter p{
+
+    font-size:1.15rem;
+
+    line-height:2;
+
+    color:#ececec;
+
+    margin-bottom:18px;
+
+}
+
+.signature{
+
+    text-align:right;
+
+    margin-top:35px;
+
+    font-size:1.25rem;
+
+    font-weight:600;
+
+    color:#ffd9a0;
+
+}
+
+/*==================================================
+    BUTTONS
+==================================================*/
+
+button{
+
+    font-family:"Poppins",sans-serif;
+
+}
+
+#openGift,
+#continueBtn,
+#celebrate{
+
+    margin-top:45px;
+
+    padding:16px 42px;
+
+    border:none;
+
+    border-radius:999px;
+
+    cursor:pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d9a15a,
+            #f6d28d);
+
+    color:#111;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    transition:.35s;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.35);
+
+}
+
+#openGift:hover,
+#continueBtn:hover,
+#celebrate:hover{
+
+    transform:
+        translateY(-4px)
+        scale(1.03);
+
+    box-shadow:
+        0 20px 45px rgba(255,209,140,.30);
+
+}
+
+/*==================================================
+    CAKE
+==================================================*/
+
+#cakeSection{
+
+    position:absolute;
+
+    inset:0;
+
+    display:none;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+}
+
+.cake{
+
+    font-size:9rem;
+
+    animation:floatCake 3s ease-in-out infinite;
+
+}
+
+#cakeSection h2{
+
+    margin-top:20px;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:2.4rem;
+
+    font-weight:600;
+
+    color:#ffffff;
+
+}
+
+/*==================================================
+    FIREWORKS CANVAS
+==================================================*/
+
+#fireworks{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    pointer-events:none;
+
+    z-index:999;
+
+}
+
+/*==================================================
+    SCROLLBAR
+==================================================*/
+
+.letter::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.letter::-webkit-scrollbar-thumb{
+
+    background:#d6a25d;
+
+    border-radius:999px;
+
+}
+
+.letter::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+/*==================================================
+    RESPONSIVE
+==================================================*/
+
+@media(max-width:768px){
+
+    .intro-content h1{
+
+        font-size:2.6rem;
+
+    }
+
+    .intro-content p{
+
+        font-size:1rem;
+
+    }
+
+    .letter{
+
+        padding:30px;
+
+    }
+
+    .letter h1{
+
+        font-size:2.2rem;
+
+    }
+
+    .letter p{
+
+        font-size:1rem;
+
+        line-height:1.8;
+
+    }
+
+    .cake{
+
+        font-size:6rem;
+
+    }
+
+}
+
+/*==================================================
+    ANIMATIONS
+==================================================*/
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes fadeOut{
+
+    from{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        opacity:0;
+
+    }
+
 }
 
 @keyframes twinkle{
 
     0%{
 
-        opacity:.2;
+        opacity:.15;
 
         transform:scale(.7);
 
@@ -344,19 +601,190 @@ STARS
 
         opacity:1;
 
-        transform:scale(1.2);
+        transform:scale(1.4);
 
         box-shadow:
-        0 0 10px white;
+            0 0 12px rgba(255,255,255,.9);
 
     }
 
     100%{
 
-        opacity:.2;
+        opacity:.15;
 
         transform:scale(.7);
 
     }
+
+}
+
+@keyframes pulse{
+
+    0%{
+
+        transform:
+            translate(-50%,0)
+            scale(.9);
+
+        opacity:.5;
+
+    }
+
+    50%{
+
+        transform:
+            translate(-50%,0)
+            scale(1.15);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+            translate(-50%,0)
+            scale(.9);
+
+        opacity:.5;
+
+    }
+
+}
+
+@keyframes floatCake{
+
+    0%{
+
+        transform:
+            translateY(0px);
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:
+            translateY(0px);
+
+    }
+
+}
+
+@keyframes giftFloat{
+
+    0%{
+
+        transform:
+            translateY(0px);
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:
+            translateY(0px);
+
+    }
+
+}
+
+/*==================================================
+    GIFT EFFECTS
+==================================================*/
+
+#giftBox{
+
+    animation:giftFloat 4s ease-in-out infinite;
+
+}
+
+#giftBox.open .lid{
+
+    transform:
+        translateY(-70px)
+        rotate(-18deg);
+
+    transition:.9s ease;
+
+}
+
+#giftBox .lid{
+
+    transform-origin:center bottom;
+
+    transition:.9s ease;
+
+}
+
+#giftBox.open{
+
+    transform:scale(1.03);
+
+}
+
+/*==================================================
+    LETTER FADE
+==================================================*/
+
+.show{
+
+    display:flex !important;
+
+    animation:fadeIn 1s forwards;
+
+}
+
+.hide{
+
+    animation:fadeOut .8s forwards;
+
+}
+
+/*==================================================
+    FINAL TOUCHES
+==================================================*/
+
+::selection{
+
+    background:#d7a35b;
+
+    color:#111;
+
+}
+
+button:active{
+
+    transform:scale(.96);
+
+}
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+        radial-gradient(circle at center,
+        transparent 45%,
+        rgba(0,0,0,.18));
 
 }

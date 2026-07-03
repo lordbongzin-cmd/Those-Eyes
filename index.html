@@ -2,54 +2,58 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Those Eyes | Happy Birthday Sharon ❤️</title>
+    <title>Happy Birthday Sharon ❤️</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Main CSS -->
-    <link rel="stylesheet" href="style.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css">
+
 </head>
 
 <body>
 
-    <!-- ========================= -->
-    <!-- STAR BACKGROUND -->
-    <!-- ========================= -->
+    <!-- ==========================
+         STAR BACKGROUND
+    =========================== -->
 
     <div id="stars"></div>
 
-    <!-- ========================= -->
-    <!-- INTRO -->
-    <!-- ========================= -->
+    <!-- ==========================
+         INTRO SCREEN
+    =========================== -->
 
     <section id="intro">
 
-        <div id="introText">
+        <div class="intro-content">
 
             <h1>
-                Some gifts...
+                Some people walk into our lives...
             </h1>
 
             <p>
-                aren't wrapped in paper.
+                ...and unknowingly change them.
             </p>
 
         </div>
 
     </section>
 
-    <!-- ========================= -->
-    <!-- GIFT BOX -->
-    <!-- ========================= -->
+    <!-- ==========================
+         GIFT SCENE
+    =========================== -->
 
-    <section id="giftScene">
+    <section id="giftScene" class="hidden">
+
+        <div id="giftGlow"></div>
 
         <div id="giftBox">
 
@@ -57,41 +61,138 @@
 
             <div class="box"></div>
 
-            <div class="ribbonVertical"></div>
+            <div class="ribbon vertical"></div>
 
-            <div class="ribbonHorizontal"></div>
-
-            <div class="glow"></div>
+            <div class="ribbon horizontal"></div>
 
         </div>
 
         <button id="openGift">
-            Open Your Gift ❤️
+            Open
         </button>
 
     </section>
 
-    <!-- ========================= -->
-    <!-- MAIN STORY -->
-    <!-- (Hidden for now) -->
-    <!-- ========================= -->
+    <!-- ==========================
+         LETTER
+    =========================== -->
 
-    <main id="story">
+    <section id="letterSection" class="hidden">
 
-    </main>
+        <div class="letter">
 
-    <!-- ========================= -->
-    <!-- LIBRARIES -->
-    <!-- ========================= -->
+            <h1>Happy Birthday Sharon ❤️</h1>
 
-    <!-- GSAP -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+            <p>
+                I don't know where life will take either of us from here.
+            </p>
 
-    <!-- tsParticles -->
-    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/engine"></script>
+            <p>
+                I only know that, for a little while,
+                you became one of the brightest parts of mine.
+            </p>
 
-    <!-- Main JS -->
-    <script src="script.js"></script>
+            <p>
+                Your humor made ordinary moments unforgettable.
+            </p>
+
+            <p>
+                Your beautiful eyes carried a warmth
+                words could never quite describe.
+            </p>
+
+            <p>
+                Somehow...
+                without even trying...
+                you made freedom feel real.
+            </p>
+
+            <p>
+                Today isn't about the past.
+            </p>
+
+            <p>
+                It's about celebrating you.
+            </p>
+
+            <p>
+                I hope today is filled with laughter,
+                beautiful memories,
+                and every happiness your heart deserves.
+            </p>
+
+            <p>
+                May every wish you make today
+                find its way into your future.
+            </p>
+
+            <p>
+                Happy Birthday, Sharon.
+            </p>
+
+            <p class="signature">
+                — Lord_Bongzin🫰❤️
+            </p>
+
+            <button id="continueBtn">
+
+                Continue ❤️
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ==========================
+         CAKE SCENE
+    =========================== -->
+
+    <section id="cakeSection" class="hidden">
+
+        <div class="cake">
+
+            🎂
+
+        </div>
+
+        <h2>
+
+            Make a wish...
+
+        </h2>
+
+        <button id="celebrate">
+
+            Celebrate 🎉
+
+        </button>
+
+    </section>
+
+    <!-- ==========================
+         FIREWORKS
+    =========================== -->
+
+    <canvas id="fireworks"></canvas>
+
+    <!-- ==========================
+         MUSIC
+    =========================== -->
+
+    <audio id="music" loop>
+
+        <source src="assets/audio/music.mp3" type="audio/mpeg">
+
+    </audio>
+
+    <!-- ==========================
+         SCRIPTS
+    =========================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <script src="js/main.js"></script>
 
 </body>
 
