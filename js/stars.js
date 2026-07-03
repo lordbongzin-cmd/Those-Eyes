@@ -1,0 +1,3 @@
+createStars();
+animateStars();
+createShootingStar();

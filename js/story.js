@@ -1,0 +1,5 @@
+playStory();
+
+typeWriter();
+
+showLetter();

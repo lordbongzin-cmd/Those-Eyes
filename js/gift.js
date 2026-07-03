@@ -1,0 +1,5 @@
+openGift();
+
+closeGift();
+
+animateRibbon();
