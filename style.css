@@ -1,0 +1,313 @@
+/* ==========================================
+   THOSE EYES
+   VERSION 0.1
+   STYLE SHEET
+========================================== */
+
+/* ---------- RESET ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    font-family:"Poppins",sans-serif;
+
+    background:#050816;
+
+    color:white;
+}
+
+/* ---------- BODY ---------- */
+
+body{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    position:relative;
+}
+
+/* ---------- STAR BACKGROUND ---------- */
+
+#stars{
+
+    position:fixed;
+
+    width:100%;
+    height:100%;
+
+    left:0;
+    top:0;
+
+    overflow:hidden;
+
+    z-index:-10;
+
+    background:
+    radial-gradient(circle at top,#18213d 0%,#050816 60%,#02030a 100%);
+}
+
+/* ---------- INTRO ---------- */
+
+#intro{
+
+    position:absolute;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    width:100%;
+    height:100%;
+
+    text-align:center;
+
+    transition:1s;
+}
+
+#intro h1{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:4rem;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    color:#ffffff;
+
+    text-shadow:
+    0 0 15px rgba(255,255,255,.35);
+}
+
+#intro p{
+
+    margin-top:20px;
+
+    font-size:1.3rem;
+
+    color:#d6d6d6;
+
+    letter-spacing:1px;
+}
+
+/* ---------- GIFT SCENE ---------- */
+
+#giftScene{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    opacity:0;
+
+    pointer-events:none;
+}
+
+/* ---------- GIFT BOX ---------- */
+
+#giftBox{
+
+    position:relative;
+
+    width:190px;
+
+    height:190px;
+}
+
+/* Main Box */
+
+.box{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:190px;
+
+    height:120px;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+    145deg,
+    #111,
+    #000);
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,.6);
+}
+
+/* Lid */
+
+.lid{
+
+    position:absolute;
+
+    top:25px;
+
+    width:190px;
+
+    height:55px;
+
+    border-radius:10px;
+
+    background:
+    linear-gradient(
+    145deg,
+    #1b1b1b,
+    #050505);
+
+    z-index:5;
+}
+
+/* Vertical Ribbon */
+
+.ribbonVertical{
+
+    position:absolute;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:22px;
+
+    height:180px;
+
+    background:#c89b68;
+
+    z-index:6;
+}
+
+/* Horizontal Ribbon */
+
+.ribbonHorizontal{
+
+    position:absolute;
+
+    top:40px;
+
+    width:190px;
+
+    height:18px;
+
+    background:#c89b68;
+
+    z-index:7;
+}
+
+/* Glow */
+
+.glow{
+
+    position:absolute;
+
+    width:250px;
+
+    height:250px;
+
+    left:50%;
+
+    bottom:-70px;
+
+    transform:translateX(-50%);
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(
+    rgba(255,194,91,.5),
+    transparent 70%);
+
+    filter:blur(40px);
+
+    animation:pulse 3s infinite;
+}
+
+/* ---------- BUTTON ---------- */
+
+#openGift{
+
+    margin-top:80px;
+
+    padding:16px 45px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    backdrop-filter:blur(8px);
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    border:1px solid rgba(255,255,255,.15);
+}
+
+#openGift:hover{
+
+    transform:translateY(-5px);
+
+    background:rgba(255,255,255,.15);
+
+    box-shadow:
+    0 0 30px rgba(255,255,255,.2);
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes pulse{
+
+    0%{
+
+        transform:translateX(-50%) scale(.9);
+    }
+
+    50%{
+
+        transform:translateX(-50%) scale(1.1);
+    }
+
+    100%{
+
+        transform:translateX(-50%) scale(.9);
+    }
+
+}
